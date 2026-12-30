@@ -1,3 +1,5 @@
+import math
+
 from bank_manager import Bank
 
 
@@ -39,7 +41,7 @@ def read_amount():
     except ValueError:
         raise ValueError("Amount must be a valid number.")
 
-    if amount <= 0 or amount == float("inf") or amount == float("-inf"):
+    if amount <= 0 or not math.isfinite(amount):
         raise ValueError("Amount must be positive and finite.")
 
     return amount

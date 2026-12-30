@@ -1,48 +1,35 @@
-from random import randrange
-
-
 class BankAccount:
-    """Represent a basic bank account."""
+    """Represent a bank account."""
 
-    account_numbers: set[int] = set()
-
-    def __init__(self, name: str) -> None:
+    def __init__(self, name, account_number):
         self.name = name
-        self.balance: float = 0.0
-        self.account_number = self._generate_account_number()
+        self.account_number = account_number
+        self.balance = 0.0
 
-    @classmethod
-    def _generate_account_number(cls) -> int:
-        """Generate a unique five-digit account number."""
-        while True:
-            account_number = randrange(10000, 100000)
+    def deposit(self, amount):
+        if not isinstance(amount, (int, float)) or isinstance(amount, bool):
+            raise ValueError("Amount must be a valid number.")
 
-            if account_number not in cls.account_numbers:
-                cls.account_numbers.add(account_number)
-                return account_number
+        if amount <= 0 or not float(amount) < float("inf"):
+            raise ValueError("Amount must be positive and finite.")
 
-    def display(self) -> None:
-        """Display account information."""
-        print("-" * 30)
-        print(f"Account holder: {self.name}")
-        print(f"Account number: {self.account_number}")
-        print(f"Balance: {self.balance:.2f}")
+        self.balance = round(self.balance + amount, 2)
 
-    def deposit(self, amount: float) -> None:
-        """Deposit money into the account."""
-        if amount <= 0:
-            raise ValueError("Deposit amount must be positive.")
+    def withdraw(self, amount):
+        if not isinstance(amount, (int, float)) or isinstance(amount, bool):
+            raise ValueError("Amount must be a valid number.")
 
-        self.balance += amount
-        self.display()
-
-    def withdraw(self, amount: float) -> None:
-        """Withdraw money from the account."""
-        if amount <= 0:
-            raise ValueError("Withdrawal amount must be positive.")
+        if amount <= 0 or not float(amount) < float("inf"):
+            raise ValueError("Amount must be positive and finite.")
 
         if amount > self.balance:
             raise ValueError("Insufficient balance.")
 
-        self.balance -= amount
-        self.display()
+        self.balance = round(self.balance - amount, 2)
+
+    def display(self):
+        print("-" * 35)
+        print(f"Account holder: {self.name}")
+        print(f"Account number: {self.account_number}")
+        print(f"Balance: {self.balance:.2f}")
+        print("-" * 35)

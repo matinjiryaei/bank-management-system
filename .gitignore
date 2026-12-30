@@ -2,9 +2,14 @@
 __pycache__/
 *.py[cod]
 
-# Virtual environment
-.venv/
+# Virtual environments
 venv/
+.venv/
 
-# IDE
+# IDE settings
 .idea/
+.vscode/
+
+# Operating system files
+.DS_Store
+Thumbs.db

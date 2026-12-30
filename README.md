@@ -41,7 +41,7 @@ bank-management-system/
 1. Clone the repository:
 
 ```bash
-git clone YOUR_REPOSITORY_URL
+git clone https://github.com/matinjiryaei/bank-management-system.git
 ```
 
 2. Navigate to the project directory:
